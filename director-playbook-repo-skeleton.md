@@ -1,0 +1,145 @@
+---
+tags:
+  - design
+  - ai
+  - claude-code
+aliases:
+  - Director playbook repo layout
+---
+# Director Playbook Repo Skeleton
+
+Vendor-neutral structure for using the Data Platform Director Playbook at work with Claude now, another platform or model later.
+
+Core idea: keep craft in Markdown you own. Platform instructions are thin adapters. Models are casting, not identity.
+
+First confirm surface at work: Claude Code in a repo, Enterprise chat, or API. This skeleton assumes repo/CLI. If surface differs, adapters and skills change.
+
+Merge into existing work standards, data policy, PR template, and CODEOWNERS. Do not fork them.
+
+To start a new project, see [GETTING-STARTED.md](GETTING-STARTED.md).
+
+## Layers
+
+Rule of thumb:
+
+- Always true? Playbook
+- True for this project? Ledger
+- Repeatable procedure? Skill
+- Who does it? Agent role
+- Platform quirk? Instructions adapter
+
+### 1. Playbook = constitution
+
+Plain Markdown, vendor neutral. Taste, invariants, upstream gate, final cut. Always applies. Not a skill, because skills get invoked and a constitution should not be optional.
+
+Single source rule: templates live only in director/templates/, skills only in skills/, upstream gate and ticket policy only in director/PLAYBOOK.md. Other files link, do not restate. Duplication drifts.
+
+### 2. Ledger = project script
+
+A project's ledger lives in its repo. It may be one file or several, as long as agents are told where to start. Built from director/templates/ledger.md. Source of truth agents read first.
+
+Ledger location matters: project ledgers may hold sensitive business detail. Keep ledger in project repo with right visibility and retention, playbook/skills in platform repo, link both ways.
+
+### 3. Skills = repeatable crew procedures
+
+Skill = how to do a job well. Not the whole philosophy.
+
+V1 active, after confirming surface:
+
+- write-ledger
+- scout-evidence-packet
+- review-against-ledger
+
+Stubs below are manual procedures, not working auto skills, until they have triggers, frontmatter, and failure modes. Canonical skills live in skills/. To auto-discover, link or copy into platform folder when adopting, e.g. Claude Code .claude/skills/\<name\>/SKILL.md with name/description frontmatter. Repo-root skills/ alone is not auto-discovered.
+
+### 4. Agents = casting
+
+Ledgers and jobs name roles, never models. The Director is whoever is directing the work.
+
+| Role | Does | Model strength | Tools |
+|---|---|---|---|
+| reasoner | Plans and cross-examines | Strongest reasoning | All (main session, no role file) |
+| crew | Bounded implementation | Capable, mid-cost | All |
+| fast-crew | Small, well-specified jobs | Fast, cheap | All |
+| scout | Reads broadly, returns evidence | Long context or local | Read and search only |
+
+When adopting on a platform, the agent creates that platform's role files from this table, setting a model that matches each role's strength, by family name rather than a dated version, and the Director approves them. When the platform's models change, regenerate the role files the same way. Role files hold settings and a pointer to the playbook, no rules. If the platform can't enforce a tool limit, say so.
+
+Agent permissions: define what crew may run unattended: shell, prod query.
+
+### 5. Instructions = thin adapters
+
+Tiny platform files that import canonical docs. Never put real rules only in Claude instructions. That locks you in. Verify loaded context in each tool before trusting adapter. Import expands inline, it does not save context.
+
+Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
+
+## Repo shape
+
+The framework repo:
+
+```text
+data-platform/
+  GETTING-STARTED.md
+  AGENTS.md
+  CLAUDE.md
+  director/
+    PLAYBOOK.md
+    templates/
+```
+
+## Project layout
+
+```text
+project/
+  AGENTS.md           entry point; says where the ledger starts
+  CLAUDE.md           adapter; imports AGENTS.md and director/PLAYBOOK.md
+  LEDGER.md           intent, decisions, open questions, job list
+  jobs/               one file per job
+  .claude/agents/     generated role files (Claude Code)
+  director/           copied from the framework; don't edit here
+    PLAYBOOK.md
+    templates/
+```
+
+## AGENTS.md
+
+Canonical agent entry point. Vendor neutral. Keep short, under about 100 lines.
+
+```md
+# Agents
+
+Read director/PLAYBOOK.md. Then read the project ledger in the project's repo, starting where you are told to.
+Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
+Data gate (link company policy, do not restate it):
+
+- Approved tools only.
+- No secrets in repo, chat, ledger, or evidence packet.
+- No prod rows, PHI, or PII unless in approved system.
+- Evidence snippets redacted. Sample records only if approved and redacted.
+- Approvals: see Final cut in director/PLAYBOOK.md.
+```
+
+Add separate DATA-RULES.md only if team adopts and company policy needs a local index.
+
+## CLAUDE.md adapter
+
+```md
+@AGENTS.md
+@director/PLAYBOOK.md
+
+Do not store rules here that are not in director/PLAYBOOK.md or AGENTS.md.
+```
+
+## Templates and tickets
+
+director/templates/ledger.md, director/templates/job.md, director/templates/evidence-packet.md are single source. director/PLAYBOOK.md links to them, does not embed copies.
+
+Ticket policy: director/PLAYBOOK.md, [Tickets: visibility, not execution](director/PLAYBOOK.md#tickets-visibility-not-execution).
+
+## Skill stubs
+
+Write-ledger: input intent, audience, decision supported. Output project ledger from template. Must pass upstream gate. Stop for taste, risk, final-cut decisions.
+
+Scout-evidence-packet: read broadly, return evidence packet, citations for load-bearing claims, unknowns and coverage gaps, redacted snippets. Do not decide.
+
+Review-against-ledger: check diff against intent, upstream gate, invariants, interfaces, tests. Flag silent grain/key/metric changes. Director approves final cut.
