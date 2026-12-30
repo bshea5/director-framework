@@ -36,8 +36,9 @@ Single source rule: templates live only in director/templates/, skills only in s
 
 ### 2. Ledger = project script
 
-One ledger per outcome, not per repo. Start one ledger at LEDGER.md, most projects stay there. Split when separate upstream gate, can close independently, different owner/audience/sign-off/timeline. Same outcome sequential work is phases: job-group headings inside one ledger, no phase file. Assistant Director proposes split, Director approves, never silent.
-Second outcome: move ledgers under ledgers/<name>/, each with jobs/ and HISTORY.md, update AGENTS.md index and ticket links in same job. AGENTS.md indexes path, one-line outcome, depends-on only. No status/counts in index; status in ledger frontmatter. Shared rule repeated across ledgers promotes to playbook.
+One ledger per outcome, not per repo. Start one ledger at LEDGER.md, most projects stay there. Split only when all apply: separate upstream-gate decision, can close independently, and different owner, audience, sign-off, or timeline. Ledger name is lowercase outcome slug, not team/person. Same outcome sequential work is phases: job-group headings inside one ledger, no phase file. Assistant Director proposes split, Director approves, never silent.
+Second outcome: AD proposes, Director approves one migration job. Move root LEDGER.md and jobs/ to ledgers/<first>/, create ledgers/<second>/LEDGER.md and jobs/, move evidence with its ledger, update AGENTS index, ticket links, job relative links. HISTORY.md moves if exists, otherwise archive trigger only.
+AGENTS.md indexes path, one-line outcome, depends-on only. No status/counts in index; ledger status frontmatter: active, blocked, closed. AD updates status/updated after each job/status change. Closed ledgers stay indexed, frontmatter shows closed. Depends-on means cannot close until named ledger closes; work may start unless job says otherwise. Index outcome is pointer label, ledger Intent wins, no sensitive detail in index. Shared rule repeated across ledgers promotes to playbook.
 Built from director/templates/ledger.md. Source of truth. Assistant Director reads one ledger core at a time; crew reads job call sheet.
 
 Ledger location matters: project ledgers may hold sensitive business detail. Keep ledger in project repo with right visibility and retention, playbook/skills in platform repo, link both ways.
@@ -73,7 +74,7 @@ Agent permissions: define what crew may run unattended: shell, prod query.
 
 Tiny platform files that import canonical docs. Never put real rules only in Claude instructions. That locks you in. Verify loaded context in each tool before trusting adapter. Import expands inline, it does not save context.
 
-Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
+Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. Ledger vs ledger: neither wins by position, stop affected work, Director decides, update both. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
 
 ## Repo shape
 
@@ -101,11 +102,11 @@ project/
   .claude/agents/     generated role files crew/fast-crew/scout (Claude Code)
   .claude/commands/   generated /assistant-director command, points to canonical prompt
   director/           copied from the framework; don't edit here
-  # multi-ledger variant, second outcome only:
-  ledgers/<name>/LEDGER.md  core, with jobs/ and HISTORY.md beside it
-  AGENTS.md index: path, outcome, depends-on. No status in index.
     PLAYBOOK.md
     templates/
+# multi-ledger variant, second outcome only:
+  ledgers/<name>/LEDGER.md  core, jobs/ beside it, HISTORY.md on archive trigger
+  AGENTS.md index: path, outcome, depends-on. No status in index.
 ```
 
 ## AGENTS.md
@@ -120,7 +121,7 @@ Ledger starts at LEDGER.md, or AGENTS.md indexes ledgers/<name>/LEDGER.md. Main 
 - Assistant Director: director/PLAYBOOK.md + one ledger core, history on demand. Multiple ledgers, no argument: index report by searching frontmatter/headings, recommend, Director picks. Named ledger: that core, other ledgers linked rows by search only. Check job matches ledger before spawning crew; give crew job path + linked IDs, do not paste ledger/history.
 - Crew/fast-crew: director/PLAYBOOK.md + job file, linked rows by search only.
 - Scout: question + evidence template + data gate + glossary if domain terms matter.
-Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
+Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. Ledger vs ledger: neither wins by position, stop affected work, Director decides, update both. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
 Data gate (link company policy, do not restate it):
 
 - Approved tools only.

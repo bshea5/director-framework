@@ -64,7 +64,7 @@ ID is date-slug, e.g. D-2026-12-30-utc-dates-ingest. Slug includes job or area.
 
 Status: open, parked, done, rejected, promoted. ID is date-slug, e.g. S-2026-12-30-utc-dates-ingest.
 
-LEDGER.md is core: intent, world rules, interfaces, open questions, open jobs, open/parked spillover, standing decisions. When it exceeds about 200 lines, Assistant Director archives closed decisions, closed spillover, and completed jobs to HISTORY.md beside it. Move, do not copy. Standing decisions promote to World rules, log row archives. Open/parked stay. HISTORY headings mirror ledger: Decision log, Spillover log, Jobs. Job links search LEDGER.md and HISTORY.md.
+LEDGER.md is core: intent, world rules, interfaces, open questions, open jobs, open/parked spillover, standing decisions. When it exceeds about 200 lines, Assistant Director archives closed decisions, closed spillover, and completed jobs to HISTORY.md beside it. Move, do not copy. Standing decisions promote to World rules, log row archives. Open/parked stay. HISTORY headings mirror ledger: Decision log, Spillover log, Jobs. Job links search this ledger and its HISTORY.md; cross-ledger links search named ledger.
 
 ## Open questions
 Waiting Director decisions go here, marked Director decision.
