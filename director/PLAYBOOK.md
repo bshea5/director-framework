@@ -85,16 +85,16 @@ Ledger defines the work. Spillover log records what reality forced on us. Direct
 - Noticing spillover is always in scope. Acting needs a Director call, unless Decisions allowed specifically covers it: named category, reversible, behavior-preserving, proven by tests. Agents never approve their own spillover.
 - Boundary is contract, not size. Example: normalizing dates to UTC is presumed large until output equivalence is proven.
 - Not spillover: tests, docs, ledger updates in Done means. Stakeholder scope change is not spillover: re-run upstream gate, update Intent, Assistant Director re-checks open jobs.
-- Crew reports spillover in final message to spawner or PR, under Spillover heading. Assistant Director dedupes and logs after Director decision, one writer. Rejection logged only if likely rediscovered. Standing rule: promote to World rules or playbook, mark row promoted.
+- Crew reports spillover in final message to spawner or PR, under Spillover heading. Assistant Director dedupes and logs it as open on receipt, records the call after the Director decides, one writer. Rejection logged only if likely rediscovered. Standing rule: promote to World rules or AGENTS.md Project rules, mark row promoted.
 - Parked needs owner and review date, escalates to Director at next job close if overdue. Project cannot close with parked ownerless: transfer or reject.
 - Schema, metric, prod, or production-data spillover still needs Final cut. Stakeholder-visible spillover updates ticket; ledger wins execution.
-- Reviewer is Assistant Director role, fresh session or different model for schema/metric/prod risk. Loads history, checks diff for unlogged spillover.
+- Reviewer is Assistant Director role, fresh session or different model for schema/metric/prod risk. Loads history, checks diff for unlogged spillover. Steps: [ASSISTANT-DIRECTOR.md](ASSISTANT-DIRECTOR.md#review).
 
 ## Context: call sheet, not full script
 
 Director holds script. Job file is crew call sheet. Departments meet at interfaces, not in each other's context. Context is attention, not permission.
 
-- Assistant Director: playbook + ledger core, history on demand. Crew/fast-crew: playbook + job file, linked rows by search only. Scout: question + evidence template + data gate + glossary if domain terms matter.
+- Assistant Director: playbook + [ASSISTANT-DIRECTOR.md](ASSISTANT-DIRECTOR.md) + ledger core, history on demand. Crew/fast-crew: playbook + job file, linked rows by search only. Scout: question + evidence template + data gate + glossary if domain terms matter.
 - Spawner checks job matches ledger core, gives crew job path + linked IDs, does not paste ledger/history into prompt. Job/ledger conflict: stop, escalate, ledger wins.
 - History is audit trail, not working context. Session state lives in ledger core, not chat. After compaction or resume, re-read job file before acting.
 - Assistant Director orchestrates, never approves intent, taste, risk, job order, or final cut. New or reordered jobs need Director approval before crew spawns.
@@ -131,7 +131,7 @@ After each job, Assistant Director updates:
 - Known quirks
 - Runbook
 
-Every correction is a question: one-off fix, or new rule for the playbook (all projects) or the ledger (this one)?
+Every correction is a question: one-off fix, or new rule for the ledger or AGENTS.md (this project), or a framework change to the playbook (all projects)?
 
 If it is a rule, write it once. Future agents inherit your taste.
 
@@ -139,6 +139,7 @@ Must-never-break rules are enforced by test, contract check, or permission, not 
 
 ## Templates
 
+- Assistant Director guide: [ASSISTANT-DIRECTOR.md](ASSISTANT-DIRECTOR.md)
 - Project ledger: [templates/ledger.md](templates/ledger.md)
 - Job, for crew and fast-crew: [templates/job.md](templates/job.md)
 - Evidence packet: [templates/evidence-packet.md](templates/evidence-packet.md)

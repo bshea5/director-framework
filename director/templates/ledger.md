@@ -6,7 +6,7 @@ tags:
 aliases:
   - Director project ledger template
 owner:
-status:
+status: active # active, blocked, closed
 updated:
 data_classification:
 stakeholders:
@@ -64,16 +64,15 @@ ID is date-slug, e.g. D-2026-12-30-utc-dates-ingest. Slug includes job or area.
 
 Status: open, parked, done, rejected, promoted. ID is date-slug, e.g. S-2026-12-30-utc-dates-ingest.
 
-LEDGER.md is core: intent, world rules, interfaces, open questions, open jobs, open/parked spillover, standing decisions. When it exceeds about 200 lines, Assistant Director archives closed decisions, closed spillover, and completed jobs to HISTORY.md beside it. Move, do not copy. Standing decisions promote to World rules, log row archives. Open/parked stay. HISTORY headings mirror ledger: Decision log, Spillover log, Jobs. Job links search this ledger and its HISTORY.md; cross-ledger links search named ledger.
-
 ## Open questions
 Waiting Director decisions go here, marked Director decision.
 - 
 
 ## Jobs
-- [ ] Job 1: (Role: )
-- [ ] Job 2: (Role: )
-- [ ] Job 3: (Role: )
+| Job (link) | Role | Status | Depends on | Approved by, date | Branch or PR |
+|---|---|---|---|---|---|
+
+Status: draft, approved, running, review, blocked, done.
 
 ## Review gates
 - Upstream gate passed:
@@ -82,4 +81,4 @@ Waiting Director decisions go here, marked Director decision.
 - Data validated:
 - Deploy approved:
 - Backfill approved:
-- Parked spillover transferred or rejected:
+- Parked spillover has an owner, or is transferred or rejected:
