@@ -53,7 +53,18 @@ Answer the upstream gate in director/PLAYBOOK.md before writing jobs.
 - Rollback plan:
 
 ## Decision log
-- Date | Decision | Alternatives rejected | Why | Decided by
+| ID | Decision | Alternatives rejected | Why | Decided by |
+|---|---|---|---|---|
+
+ID is date-slug, e.g. D-2026-12-30-utc-dates-ingest. Slug includes job or area.
+
+## Spillover log (open/parked)
+| ID | Spillover | Status | Call + approver name | Why / impact | Owner + review date, or PR |
+|---|---|---|---|---|---|
+
+Status: open, parked, done, rejected, promoted. ID is date-slug, e.g. S-2026-12-30-utc-dates-ingest.
+
+LEDGER.md is core: intent, world rules, interfaces, open questions, open jobs, open/parked spillover, standing decisions. When it exceeds about 200 lines, Assistant Director archives closed decisions, closed spillover, and completed jobs to HISTORY.md beside it. Move, do not copy. Open/parked and standing rules stay. Job links search LEDGER.md and HISTORY.md.
 
 ## Open questions
 - 
@@ -70,3 +81,4 @@ Answer the upstream gate in director/PLAYBOOK.md before writing jobs.
 - Data validated:
 - Deploy approved:
 - Backfill approved:
+- Parked spillover transferred or rejected:

@@ -75,8 +75,29 @@ The gate ends with that decision, plus upstream-fix owner and date, or explicitl
 - Small jobs.
 - One job, one clear output, one set of tests.
 - No agent redesigns the film mid-shoot.
-- If a job needs a decision that is the Director's, ask, and log the answer in the ledger.
-- When writing the ledger, the reasoner (the main session) gives each job a role (crew or fast-crew). The Director approves it with the plan, before production starts.
+- If a job needs a decision that is the Director's, ask, and log the answer in the ledger decision or spillover log, not both.
+- When writing the ledger, the Assistant Director (main session) gives each job a role (crew or fast-crew). The Director approves it with the plan, before production starts.
+
+## Spillover
+
+Ledger defines the work. Spillover log records what reality forced on us. Director makes the call. This overrides the Decisions test outside a job's Outputs or where meaning, contract, consumers, or risk change. Inside Outputs, Decisions test applies.
+
+- Noticing spillover is always in scope. Acting needs a Director call, unless Decisions allowed specifically covers it: named category, reversible, behavior-preserving, proven by tests. Agents never approve their own spillover.
+- Boundary is contract, not size. Example: normalizing dates to UTC is presumed large until output equivalence is proven.
+- Not spillover: tests, docs, ledger updates in Done means. Stakeholder scope change is not spillover: re-run upstream gate, update Intent, Assistant Director re-checks open jobs.
+- Crew reports spillover in final message to spawner or PR, under Spillover heading. Assistant Director dedupes and logs after Director decision, one writer. Rejection logged only if likely rediscovered. Standing rule: promote to World rules or playbook, mark row promoted.
+- Parked needs owner and review date, escalates to Director at next job close if overdue. Project cannot close with parked ownerless: transfer or reject.
+- Schema, metric, prod, or production-data spillover still needs Final cut. Stakeholder-visible spillover updates ticket; ledger wins execution.
+- Reviewer is Assistant Director role, fresh session or different model for schema/metric/prod risk. Loads history, checks diff for unlogged spillover.
+
+## Context: call sheet, not full script
+
+Director holds script. Job file is crew call sheet. Departments meet at interfaces, not in each other's context. Context is attention, not permission.
+
+- Assistant Director: playbook + ledger core, history on demand. Crew/fast-crew: playbook + job file, linked rows by search only. Scout: question + evidence template + data gate + glossary if domain terms matter.
+- Spawner checks job matches ledger core, gives crew job path + linked IDs, does not paste ledger/history into prompt. Job/ledger conflict: stop, escalate, ledger wins.
+- History is audit trail, not working context. Session state lives in ledger core, not chat. After compaction or resume, re-read job file before acting.
+- Assumes repo/CLI with files and search. Verify loaded context per platform; do not assume import syntax elsewhere.
 
 ## Scouting
 
@@ -87,7 +108,7 @@ Scout workflow:
 1. Ledger defines the question, what counts as evidence, and the required output shape.
 2. Scout model reads broadly.
 3. Scout returns an [evidence packet](templates/evidence-packet.md), not a conclusion.
-4. Reasoning model cross-examines the evidence, spots gaps, and requests targeted rereads.
+4. Assistant Director cross-examines the evidence, spots gaps, and requests targeted rereads.
 5. Director decides, especially where taste, risk, or business meaning matters.
 
 Guardrails:
@@ -100,10 +121,10 @@ Guardrails:
 
 ## Continuity
 
-After each job, update:
+After each job, Assistant Director updates:
 
-- Ledger status
-- Decision log
+- Ledger status, next ready job, blockers
+- Decision and spillover logs
 - Standards and invariants
 - Known quirks
 - Runbook
@@ -139,7 +160,7 @@ Feature/story is warranted when a stakeholder can accept or reject a slice, or w
 
 No ticket for internal crew jobs, refactors, scout work, exploration, sub-steps already in ledger checklist, or agent task tracking for its own sake.
 
-Ticket stays thin: outcome, owner, status, link to ledger. Details and decision log live in ledger, not ticket comments. If ticket and ledger disagree, ledger wins for execution, ticket gets corrected for visibility.
+Ticket stays thin: outcome, owner, status, link to ledger. Details and decision/spillover logs live in ledger, not ticket comments. If ticket and ledger disagree, ledger wins for execution, ticket gets corrected for visibility.
 
 Orphan task with no parent epic/feature: ask upstream gate again. Orphan work, or small enough to just do in ledger?
 

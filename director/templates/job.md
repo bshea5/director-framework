@@ -13,6 +13,10 @@ Keep the Pipeline or Service block, whichever fits, and delete the other.
 ## Role
 crew / fast-crew
 
+Linked decisions/spillover: none / D-YYYY-MM-DD-slug, S-YYYY-MM-DD-slug. Search linked ID in LEDGER.md and HISTORY.md, do not read whole history.
+Interfaces touched: link LEDGER.md#interfaces, name contract.
+Escalate if spillover boundary in director/PLAYBOOK.md is crossed; carry on unrelated work while waiting.
+
 ## Scene
 One sentence. What are we building?
 
@@ -24,6 +28,7 @@ Business or platform reason.
 - Do not change:
 
 ## Invariants
+Include relevant taste rules: naming, logging, error handling.
 - Must hold:
 - Must never happen:
 
@@ -74,5 +79,5 @@ Agent must ask the Director:
 - Code complete
 - Tests pass
 - Docs updated
-- Ledger updated
+- Ledger updates reported to Assistant Director
 - Director approved final cut

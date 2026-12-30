@@ -16,7 +16,7 @@ First confirm surface at work: Claude Code in a repo, Enterprise chat, or API. T
 
 Merge into existing work standards, data policy, PR template, and CODEOWNERS. Do not fork them.
 
-To start a new project, see [GETTING-STARTED.md](GETTING-STARTED.md).
+To start a new project or resume as Assistant Director, see [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## Layers
 
@@ -32,11 +32,11 @@ Rule of thumb:
 
 Plain Markdown, vendor neutral. Taste, invariants, upstream gate, final cut. Always applies. Not a skill, because skills get invoked and a constitution should not be optional.
 
-Single source rule: templates live only in director/templates/, skills only in skills/, upstream gate and ticket policy only in director/PLAYBOOK.md. Other files link, do not restate. Duplication drifts.
+Single source rule: templates live only in director/templates/, skills only in skills/, upstream gate, spillover, context, and ticket policy only in director/PLAYBOOK.md. Other files link, do not restate. Duplication drifts.
 
 ### 2. Ledger = project script
 
-A project's ledger lives in its repo. It may be one file or several, as long as agents are told where to start. Built from director/templates/ledger.md. Source of truth agents read first.
+A project's ledger lives in its repo. It may be one file or several, as long as agents are told where to start. Built from director/templates/ledger.md. Source of truth. Assistant Director reads core first; crew reads job call sheet.
 
 Ledger location matters: project ledgers may hold sensitive business detail. Keep ledger in project repo with right visibility and retention, playbook/skills in platform repo, link both ways.
 
@@ -58,7 +58,7 @@ Ledgers and jobs name roles, never models. The Director is whoever is directing 
 
 | Role | Does | Model strength | Tools |
 |---|---|---|---|
-| reasoner | Plans and cross-examines | Strongest reasoning | All (main session, no role file) |
+| assistant-director | Orchestrates jobs, plans, cross-examines, logs, reviews | Strongest reasoning | All (main session, no role file) |
 | crew | Bounded implementation | Capable, mid-cost | All |
 | fast-crew | Small, well-specified jobs | Fast, cheap | All |
 | scout | Reads broadly, returns evidence | Long context or local | Read and search only |
@@ -93,7 +93,8 @@ data-platform/
 project/
   AGENTS.md           entry point; says where the ledger starts
   CLAUDE.md           adapter; imports AGENTS.md and director/PLAYBOOK.md
-  LEDGER.md           intent, decisions, open questions, job list
+  LEDGER.md           core: intent, rules, interfaces, open questions/jobs, open spillover
+  HISTORY.md          archived closed history, created on size trigger, load on demand
   jobs/               one file per job
   .claude/agents/     generated role files (Claude Code)
   director/           copied from the framework; don't edit here
@@ -108,7 +109,11 @@ Canonical agent entry point. Vendor neutral. Keep short, under about 100 lines.
 ```md
 # Agents
 
-Read director/PLAYBOOK.md. Then read the project ledger in the project's repo, starting where you are told to.
+Framework source: <framework repo> commit <sha>
+Ledger starts at LEDGER.md. Load by role:
+- Assistant Director: director/PLAYBOOK.md + LEDGER.md core, history on demand. Check job matches ledger before spawning crew; give crew job path + linked IDs, do not paste ledger/history.
+- Crew/fast-crew: director/PLAYBOOK.md + job file, linked rows by search only.
+- Scout: question + evidence template + data gate + glossary if domain terms matter.
 Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
 Data gate (link company policy, do not restate it):
 
@@ -120,6 +125,8 @@ Data gate (link company policy, do not restate it):
 ```
 
 Add separate DATA-RULES.md only if team adopts and company policy needs a local index.
+
+Adapter per platform. Verify import expands; do not assume @import elsewhere.
 
 ## CLAUDE.md adapter
 
@@ -142,4 +149,4 @@ Write-ledger: input intent, audience, decision supported. Output project ledger 
 
 Scout-evidence-packet: read broadly, return evidence packet, citations for load-bearing claims, unknowns and coverage gaps, redacted snippets. Do not decide.
 
-Review-against-ledger: check diff against intent, upstream gate, invariants, interfaces, tests. Flag silent grain/key/metric changes. Director approves final cut.
+Review-against-ledger: check diff against intent, upstream gate, invariants, interfaces, tests, unlogged spillover. Flag silent grain/key/metric changes. Director approves final cut.
