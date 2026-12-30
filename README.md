@@ -10,7 +10,7 @@ Human: paste the prompt from GETTING-STARTED.md into an agent in your empty proj
 
 ## Contents
 
-- [GETTING-STARTED.md](GETTING-STARTED.md): bootstrap prompt for a new project
+- [GETTING-STARTED.md](GETTING-STARTED.md): bootstrap and Assistant Director resume prompts
 - [director/PLAYBOOK.md](director/PLAYBOOK.md): constitution, upstream gate, final cut, tickets
 - [director/templates/](director/templates/): ledger, job, evidence packet
 - [director-playbook-repo-skeleton.md](director-playbook-repo-skeleton.md): repo layout, layers, casting, adapters

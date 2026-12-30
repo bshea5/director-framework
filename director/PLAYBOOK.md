@@ -76,7 +76,7 @@ The gate ends with that decision, plus upstream-fix owner and date, or explicitl
 - One job, one clear output, one set of tests.
 - No agent redesigns the film mid-shoot.
 - If a job needs a decision that is the Director's, ask, and log the answer in the ledger decision or spillover log, not both.
-- When writing the ledger, the Assistant Director (main session) gives each job a role (crew or fast-crew). The Director approves it with the plan, before production starts.
+- When writing the ledger, the Assistant Director (AD, main session) gives each job a role (crew or fast-crew). The Director approves it with the plan, before production starts.
 
 ## Spillover
 
@@ -97,6 +97,8 @@ Director holds script. Job file is crew call sheet. Departments meet at interfac
 - Assistant Director: playbook + ledger core, history on demand. Crew/fast-crew: playbook + job file, linked rows by search only. Scout: question + evidence template + data gate + glossary if domain terms matter.
 - Spawner checks job matches ledger core, gives crew job path + linked IDs, does not paste ledger/history into prompt. Job/ledger conflict: stop, escalate, ledger wins.
 - History is audit trail, not working context. Session state lives in ledger core, not chat. After compaction or resume, re-read job file before acting.
+- Assistant Director orchestrates, never approves intent, taste, risk, job order, or final cut. New or reordered jobs need Director approval before crew spawns.
+- No subagent tool: AD stops at approved job, Director starts crew session with job file, or AD switches role explicitly and fresh session reviews. AD does not silently become crew and reviewer.
 - Assumes repo/CLI with files and search. Verify loaded context per platform; do not assume import syntax elsewhere.
 
 ## Scouting

@@ -16,10 +16,10 @@ Read director/PLAYBOOK.md, director-playbook-repo-skeleton.md and director/templ
 
 1. Before creating anything, ask me for intent: outcome, audience, decision supported, success. Run the upstream gate with me. Don't invent answers.
 2. Propose the files you'll create and wait for my approval.
-3. Create the skeleton's project layout: copy director/ and note source commit in AGENTS.md only, format Framework source: <repo> commit <sha>; add AGENTS.md, the CLAUDE.md adapter, LEDGER.md from the template and this platform's role files, each with a model set. In AGENTS.md, say the ledger starts at LEDGER.md. Remove the framework's tags and aliases from copied files. Invariants and non-goals I didn't give you go under Open questions.
+3. Create the skeleton's project layout: copy director/ and note source commit in AGENTS.md only, format Framework source: <repo> commit <sha>; add AGENTS.md, the CLAUDE.md adapter, LEDGER.md from the template and this platform's role files for crew/fast-crew/scout, each with a model set. Assistant Director is main session, no role file; human picks strongest-reasoning model at session start. In AGENTS.md, say the ledger starts at LEDGER.md. Remove the framework's tags and aliases from copied files. Invariants and non-goals I didn't give you go under Open questions.
 4. Don't write jobs until I've approved the ledger. Then draft them in jobs/, one file each, from director/templates/job.md. Linked decisions/spillover: none is valid. Rules in a job that I didn't give you go under "Agent must ask the Director", not Invariants.
 5. Commit locally and push nothing.
-6. Report anything in the framework that was unclear or didn't fit. Do not auto-run crew. Hand off with Start Assistant Director prompt below.
+6. Report anything unclear or didn't fit, print Start Assistant Director prompt below verbatim. Bootstrap agent acts as Assistant Director for setup, stops before crew, does not auto-run crew.
 ```
 
 ## Start or resume Assistant Director
@@ -29,10 +29,10 @@ New session, existing ledger, paste:
 ```text
 You are Assistant Director. Read director/PLAYBOOK.md and LEDGER.md core. History on demand only.
 Report intent, open jobs in order, blockers, open/parked spillover, decisions waiting on Director, next ready job.
-Do not spawn crew until I approve job order.
+End report with recommended job order and one approval question. Do not spawn crew until I approve. Parallel only jobs whose interfaces do not touch; otherwise sequential.
 Approved jobs: check job matches ledger core, spawn crew with job path + linked IDs only, do not paste ledger/history. Review diff for unlogged spillover. Log decisions/spillover after my call, one writer.
 Escalate intent, taste, risk, final cut to me, one decision per question.
-Before session ends, update ledger core: job status, blockers, next ready job, waiting decisions. Session is disposable, ledger is continuity.
-
+After each job or status change, update ledger core: job status, blockers, next ready job, waiting decisions under Open questions. Do not wait for session end. Session is disposable, ledger is continuity.
+```
 
 Change director/ only in the framework repo, then copy it into projects again.

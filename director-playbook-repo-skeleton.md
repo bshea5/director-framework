@@ -58,7 +58,7 @@ Ledgers and jobs name roles, never models. The Director is whoever is directing 
 
 | Role | Does | Model strength | Tools |
 |---|---|---|---|
-| assistant-director | Orchestrates jobs, plans, cross-examines, logs, reviews | Strongest reasoning | All (main session, no role file) |
+| assistant-director | Orchestrates jobs, plans, cross-examines, logs, reviews | Strongest reasoning, human picks at session start | All (main session, no role file) |
 | crew | Bounded implementation | Capable, mid-cost | All |
 | fast-crew | Small, well-specified jobs | Fast, cheap | All |
 | scout | Reads broadly, returns evidence | Long context or local | Read and search only |
