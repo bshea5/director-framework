@@ -13,9 +13,9 @@ Keep the Pipeline or Service block, whichever fits, and delete the other.
 ## Role
 crew / fast-crew
 
-Linked decisions/spillover: none / D-YYYY-MM-DD-slug, S-YYYY-MM-DD-slug. Search linked ID in this job's ledger and its HISTORY.md, do not read whole history. Cross-ledger reference: <home-ledger>:S-YYYY-MM-DD-slug or <home-ledger>:D-YYYY-MM-DD-slug, search home ledger for local ID after colon.
-Interfaces touched: [contract name](../LEDGER.md#interfaces) in ledgers/<name>/jobs/, [contract name](../LEDGER.md#interfaces) adjusted to correct relative path before migration. Job writer inserts correct link, migration updates it.
-Escalate if spillover boundary in project-root director/PLAYBOOK.md is crossed; carry on unrelated work while waiting.
+Linked decisions/spillover: none / D-YYYY-MM-DD-slug, S-YYYY-MM-DD-slug. Search linked ID in this job's ledger and its HISTORY.md, do not read whole history. Cross-ledger reference: <home-ledger>:S-YYYY-MM-DD-slug or <home-ledger>:D-YYYY-MM-DD-slug, search home ledger and its HISTORY.md for local ID after colon.
+Interfaces touched: [contract name](../LEDGER.md#interfaces)
+If the spillover boundary in director/PLAYBOOK.md is crossed, don't act on it. Finish unaffected work and report it under a Spillover heading in your final message.
 
 ## Scene
 One sentence. What are we building?
@@ -28,9 +28,13 @@ Business or platform reason.
 - Do not change:
 
 ## Invariants
-Include relevant taste rules: naming, logging, error handling.
+Copy in every ledger World rule that applies, including security, privacy, cost and freshness, plus relevant taste rules: naming, logging, error handling.
 - Must hold:
 - Must never happen:
+
+## Outputs
+Files, tables, endpoints or contracts this job may create or change. Anything else is spillover.
+- 
 
 ## Pipeline
 
@@ -40,7 +44,7 @@ Include relevant taste rules: naming, logging, error handling.
 - Keys:
 - Known quirks:
 
-### Outputs
+### Output data
 - Table, file, report, or tool:
 - Grain:
 - Keys:
