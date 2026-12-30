@@ -36,7 +36,9 @@ Single source rule: templates live only in director/templates/, skills only in s
 
 ### 2. Ledger = project script
 
-A project's ledger lives in its repo. It may be one file or several, as long as agents are told where to start. Built from director/templates/ledger.md. Source of truth. Assistant Director reads core first; crew reads job call sheet.
+One ledger per outcome, not per repo. Start one ledger at LEDGER.md, most projects stay there. Split when separate upstream gate, can close independently, different owner/audience/sign-off/timeline. Same outcome sequential work is phases: job-group headings inside one ledger, no phase file. Assistant Director proposes split, Director approves, never silent.
+Second outcome: move ledgers under ledgers/<name>/, each with jobs/ and HISTORY.md, update AGENTS.md index and ticket links in same job. AGENTS.md indexes path, one-line outcome, depends-on only. No status/counts in index; status in ledger frontmatter. Shared rule repeated across ledgers promotes to playbook.
+Built from director/templates/ledger.md. Source of truth. Assistant Director reads one ledger core at a time; crew reads job call sheet.
 
 Ledger location matters: project ledgers may hold sensitive business detail. Keep ledger in project repo with right visibility and retention, playbook/skills in platform repo, link both ways.
 
@@ -99,6 +101,9 @@ project/
   .claude/agents/     generated role files crew/fast-crew/scout (Claude Code)
   .claude/commands/   generated /assistant-director command, points to canonical prompt
   director/           copied from the framework; don't edit here
+  # multi-ledger variant, second outcome only:
+  ledgers/<name>/LEDGER.md  core, with jobs/ and HISTORY.md beside it
+  AGENTS.md index: path, outcome, depends-on. No status in index.
     PLAYBOOK.md
     templates/
 ```
@@ -111,8 +116,8 @@ Canonical agent entry point. Vendor neutral. Keep short, under about 100 lines.
 # Agents
 
 Framework source: <framework repo> commit <sha>
-Ledger starts at LEDGER.md. Main session is Assistant Director unless told otherwise; queue/report only on /assistant-director, quick questions need no crew or ledger update. Load by role:
-- Assistant Director: director/PLAYBOOK.md + LEDGER.md core, history on demand. Check job matches ledger before spawning crew; give crew job path + linked IDs, do not paste ledger/history.
+Ledger starts at LEDGER.md, or AGENTS.md indexes ledgers/<name>/LEDGER.md. Main session is Assistant Director unless told otherwise; queue/report only on /assistant-director, quick questions need no crew or ledger update. Load by role:
+- Assistant Director: director/PLAYBOOK.md + one ledger core, history on demand. Multiple ledgers, no argument: index report by searching frontmatter/headings, recommend, Director picks. Named ledger: that core, other ledgers linked rows by search only. Check job matches ledger before spawning crew; give crew job path + linked IDs, do not paste ledger/history.
 - Crew/fast-crew: director/PLAYBOOK.md + job file, linked rows by search only.
 - Scout: question + evidence template + data gate + glossary if domain terms matter.
 Precedence: safety/data rules > playbook invariants > approved ledger > job > skill > chat. If the Director's instruction conflicts with a rule or the ledger, show the conflict and wait. Once confirmed, update what was written, then act. Final cut, safety and data rules can't be changed this way.
@@ -146,8 +151,8 @@ Ticket policy: director/PLAYBOOK.md, [Tickets: visibility, not execution](direct
 
 ## Skill stubs
 
-Write-ledger: input intent, audience, decision supported. Output project ledger from template. Must pass upstream gate. Stop for taste, risk, final-cut decisions.
+Write-ledger: input intent, audience, decision supported. Output one ledger per outcome from template, index entry if multiple. Must pass upstream gate. Stop for taste, risk, final-cut decisions.
 
 Scout-evidence-packet: read broadly, return evidence packet, citations for load-bearing claims, unknowns and coverage gaps, redacted snippets. Do not decide.
 
-Review-against-ledger: check diff against intent, upstream gate, invariants, interfaces, tests, unlogged spillover. Flag silent grain/key/metric changes. Director approves final cut.
+Review-against-ledger: check diff against intent, upstream gate, invariants, interfaces, tests, unlogged spillover, cross-ledger linked IDs resolve. Flag silent grain/key/metric changes. Director approves final cut.

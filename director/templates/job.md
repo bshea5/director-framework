@@ -13,8 +13,8 @@ Keep the Pipeline or Service block, whichever fits, and delete the other.
 ## Role
 crew / fast-crew
 
-Linked decisions/spillover: none / D-YYYY-MM-DD-slug, S-YYYY-MM-DD-slug. Search linked ID in LEDGER.md and HISTORY.md, do not read whole history.
-Interfaces touched: link LEDGER.md#interfaces, name contract.
+Linked decisions/spillover: none / D-YYYY-MM-DD-slug, S-YYYY-MM-DD-slug. Search linked ID in this job's ledger and its HISTORY.md, do not read whole history. Cross-ledger ID: <ledger>:S-YYYY-MM-DD-slug, search named ledger.
+Interfaces touched: link this ledger's Interfaces section, name contract.
 Escalate if spillover boundary in director/PLAYBOOK.md is crossed; carry on unrelated work while waiting.
 
 ## Scene
