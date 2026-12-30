@@ -16,7 +16,7 @@ Read director/PLAYBOOK.md, director-playbook-repo-skeleton.md and director/templ
 
 1. Before creating anything, ask me for intent: outcome, audience, decision supported, success. Run the upstream gate with me. Don't invent answers.
 2. Propose the files you'll create and wait for my approval.
-3. Create the skeleton's project layout: copy director/ and note source commit in AGENTS.md only, format Framework source: <repo> commit <sha>; add AGENTS.md, the CLAUDE.md adapter, LEDGER.md from the template and this platform's role files for crew/fast-crew/scout, each with a model set. Assistant Director is main session, no role file; human picks strongest-reasoning model at session start. In AGENTS.md, say the ledger starts at LEDGER.md. Remove the framework's tags and aliases from copied files. Invariants and non-goals I didn't give you go under Open questions.
+3. Create the skeleton's project layout: copy director/ and note source commit in AGENTS.md only, format Framework source: <repo> commit <sha>; add AGENTS.md, the CLAUDE.md adapter, LEDGER.md from the template and this platform's role files for crew/fast-crew/scout, each with a model set, and platform Assistant Director command, e.g. Claude Code .claude/commands/assistant-director.md, short file pointing to Start Assistant Director prompt below, regenerate when director/ recopied. Assistant Director is main session, no role file; human picks strongest-reasoning model at session start. In AGENTS.md, say the ledger starts at LEDGER.md. Remove the framework's tags and aliases from copied files. Invariants and non-goals I didn't give you go under Open questions.
 4. Don't write jobs until I've approved the ledger. Then draft them in jobs/, one file each, from director/templates/job.md. Linked decisions/spillover: none is valid. Rules in a job that I didn't give you go under "Agent must ask the Director", not Invariants.
 5. Commit locally and push nothing.
 6. Report anything unclear or didn't fit, print Start Assistant Director prompt below verbatim. Bootstrap agent acts as Assistant Director for setup, stops before crew, does not auto-run crew.
@@ -24,7 +24,7 @@ Read director/PLAYBOOK.md, director-playbook-repo-skeleton.md and director/templ
 
 ## Start or resume Assistant Director
 
-New session, existing ledger, paste:
+Daily: type /assistant-director in project repo. Command generated at bootstrap points here, canonical prompt below. No command support: paste:
 
 ```text
 You are Assistant Director. Read director/PLAYBOOK.md and LEDGER.md core. History on demand only.

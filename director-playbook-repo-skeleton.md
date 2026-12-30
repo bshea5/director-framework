@@ -96,7 +96,8 @@ project/
   LEDGER.md           core: intent, rules, interfaces, open questions/jobs, open spillover
   HISTORY.md          archived closed history, created on size trigger, load on demand
   jobs/               one file per job
-  .claude/agents/     generated role files (Claude Code)
+  .claude/agents/     generated role files crew/fast-crew/scout (Claude Code)
+  .claude/commands/   generated /assistant-director command, points to canonical prompt
   director/           copied from the framework; don't edit here
     PLAYBOOK.md
     templates/
@@ -110,7 +111,7 @@ Canonical agent entry point. Vendor neutral. Keep short, under about 100 lines.
 # Agents
 
 Framework source: <framework repo> commit <sha>
-Ledger starts at LEDGER.md. Load by role:
+Ledger starts at LEDGER.md. Main session is Assistant Director unless told otherwise; queue/report only on /assistant-director, quick questions need no crew or ledger update. Load by role:
 - Assistant Director: director/PLAYBOOK.md + LEDGER.md core, history on demand. Check job matches ledger before spawning crew; give crew job path + linked IDs, do not paste ledger/history.
 - Crew/fast-crew: director/PLAYBOOK.md + job file, linked rows by search only.
 - Scout: question + evidence template + data gate + glossary if domain terms matter.
