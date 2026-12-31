@@ -48,7 +48,7 @@ The Director decides what's listed under "Director owns". Changing a taste rule 
 
 **The test for anything else:** if a later change can undo it and no user or system is affected in the meantime, the agent decides. If unsure, it asks.
 
-Raise foreseeable Director decisions at the start, and carry on with unrelated work while waiting.
+Raise foreseeable Director decisions at the start, and carry on with unrelated work while waiting. Director-owned decisions get a taste check in the ledger: swap stakeholder/source, rationale still holds, name what is specific; Director hypothesis before crew work; convention kept or broken, and what the break buys.
 
 ### Asking the Director
 

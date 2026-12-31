@@ -58,6 +58,11 @@ Answer the upstream gate in director/PLAYBOOK.md before writing jobs.
 
 ID is date-slug, e.g. D-2026-12-30-utc-dates-ingest. Slug includes job or area.
 
+Director-owned decisions only, taste check in Why:
+- Swap stakeholder/source. Rationale still holds? Name what is specific.
+- Director hypothesis before crew work:
+- Convention kept / broken, and what the break buys:
+
 ## Spillover log (open/parked)
 | ID | Spillover | Status | Call + approver name | Why / impact | Owner + review date, or PR |
 |---|---|---|---|---|---|
